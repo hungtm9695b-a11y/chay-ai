@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Thiếu Máu Cơ Tim – ESC Hospital App</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: #F4F7FA;
+      font-family: "Helvetica", Arial, sans-serif;
+    }
+
+    .app-header {
+      background: #0D6EFD;
+      padding: 18px;
+      color: white;
+      font-size: 20px;
+      font-weight: bold;
+      text-align: center;
+      letter-spacing: 0.4px;
+      border-radius: 0 0 20px 20px;
+      box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .card {
+      border-radius: 18px;
+      padding: 20px;
+      border: none;
+      background: white;
+      box-shadow: 0px 8px 22px rgba(0, 0, 0, 0.08);
+    }
+
+    .step-title {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 12px;
+      color: #0D6EFD;
+    }
+
+    .btn-primary {
+      background: #0D6EFD;
+      padding: 14px;
+      font-size: 18px;
+      border-radius: 14px;
+      margin-top: 10px;
+    }
+
+    .result-box {
+      background: #1e1e1e;
+      color: #00ffd5;
+      padding: 18px;
+      border-radius: 14px;
+      min-height: 220px;
+      margin-top: 20px;
+      font-size: 15px;
+      white-space: pre-wrap;
+    }
+
+    .stepper {
+      display: flex;
+      justify-content: space-between;
+      margin: 20px 0;
+    }
+
+    .stepper div {
+      width: 30%;
+      height: 4px;
+      background: #c9d6e3;
+      border-radius: 10px;
+    }
+
+    .stepper .active {
+      background: #0D6EFD;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <div class="app-header">
+    <i class="bi bi-heart-pulse-fill"></i> AI Thiếu Máu Cơ Tim – ESC 2023
+  </div>
+
+  <div class="container mt-4 mb-5" style="max-width: 680px;">
+
+    <!-- STEPPER -->
+    <div class="stepper">
+      <div class="active"></div>
+      <div></div>
+      <div></div>
+    </div>
+
+    <form id="ecgForm">
+
+      <!-- STEP 1 -->
+      <div class="card mb-4">
+        <div class="step-title"><i class="bi bi-person-lines-fill"></i> Bước 1 – Thông tin & Sinh hiệu</div>
+
+        <label class="form-label">Tuổi</label>
+        <input type="number" name="age" class="form-control mb-3" required>
+
+        <label class="form-label">Giới tính</label>
+        <select class="form-control mb-3" name="sex">
+          <option value="nam">Nam</option>
+          <option value="nu">Nữ</option>
+        </select>
+
+        <div class="row">
+          <div class="col">
+            <label>Huyết áp tâm thu</label>
+            <input type="number" name="sbp" class="form-control mb-3" required>
+          </div>
+          <div class="col">
+            <label>Huyết áp tâm trương</label>
+            <input type="number" name="dbp" class="form-control mb-3" required>
+          </div>
+        </div>
+
+        <label>Mạch (lần/phút)</label>
+        <input type="number" name="hr" class="form-control mb-3" required>
+
+        <label>SpO₂ (%)</label>
+        <input type="number" name="spo2" class="form-control mb-3" required>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="card mb-4">
+        <div class="step-title"><i class="bi bi-clipboard2-pulse"></i> Bước 2 – Triệu chứng lâm sàng</div>
+
+        <label>Triệu chứng chính</label>
+        <select class="form-control mb-3" name="symptom_main">
+          <option value="dau_nguc_dien_hinh">Đau ngực điển hình</option>
+          <option value="dau_nguc_khong_dien_hinh">Đau ngực không điển hình</option>
+          <option value="kho_chiu_vung_nguc">Khó chịu vùng ngực</option>
+          <option value="kho_tho">Khó thở</option>
+          <option value="khac">Khác</option>
+        </select>
+
+        <label>Thời gian đau (phút)</label>
+        <input type="number" name="duration" class="form-control mb-3">
+
+        <label>Lan lên hàm/vai trái?</label>
+        <select class="form-control mb-3" name="radiation">
+          <option value="co">Có</option>
+          <option value="khong">Không</option>
+        </select>
+
+        <label>Giảm khi nghỉ/ngậm nitrate?</label>
+        <select class="form-control mb-3" name="gt_nitrate">
+          <option value="co">Có</option>
+          <option value="khong">Không</option>
+        </select>
+
+        <label>Yếu tố nguy cơ</label>
+        <select class="form-control mb-3" name="risk" multiple>
+          <option value="tang_huyet_ap">Tăng huyết áp</option>
+          <option value="dai_thao_duong">Đái tháo đường</option>
+          <option value="hut_thuoc">Hút thuốc</option>
+          <option value="roi_loan_lipid">Rối loạn lipid</option>
+          <option value="bmv_cu">Bệnh mạch vành cũ</option>
+        </select>
+        <small class="text-muted">Giữ Ctrl để chọn nhiều.</small>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="card mb-4">
+        <div class="step-title"><i class="bi bi-file-earmark-medical"></i> Bước 3 – Tải ảnh ECG</div>
+        <input type="file" name="ecg_file" accept="image/*" class="form-control mb-2" required>
+      </div>
+
+      <button class="btn btn-primary w-100">
+        <i class="bi bi-cpu"></i> Gửi tới AI phân tích (ESC 2023)
+      </button>
+
+    </form>
+
+    <!-- Result -->
+    <div id="result" class="result-box"></div>
+
+  </div>
+
+  <script>
+    const API_URL = "https://ai-ecg-1.onrender.com/api/analyze";
+
+    document.getElementById("ecgForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const box = document.getElementById("result");
+      box.textContent = "⏳ Đang phân tích ECG & triệu chứng – vui lòng chờ...";
+
+      const formData = new FormData(e.target);
+
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          body: formData
+        });
+
+        const data = await res.json();
+
+        box.textContent =
+          "⚠️ Mức nguy cơ: " + data.muc_nguy_co + "\n\n" +
+          "🩺 Chẩn đoán gợi ý:\n" + data.chan_doan_goi_y + "\n\n" +
+          "📌 Khuyến cáo:\n- " + data.khuyen_cao.join("\n- ") + "\n\n" +
+          "ℹ️ Giải thích:\n" + data.giai_thich;
+
+      } catch (err) {
+        box.textContent = "❌ Lỗi khi kết nối backend. Vui lòng kiểm tra lại.";
+      }
+    });
+  </script>
+
+</body>
+
+</html>
