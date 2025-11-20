@@ -3,219 +3,233 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>AI Thiếu Máu Cơ Tim – ESC Hospital App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Thiếu Máu Cơ Tim – ESC/ACC</title>
 
-  <!-- Bootstrap -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-  <!-- Icons -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
   <style>
     body {
       background: #F4F7FA;
-      font-family: "Helvetica", Arial, sans-serif;
-    }
-
-    .app-header {
-      background: #0D6EFD;
-      padding: 18px;
-      color: white;
-      font-size: 20px;
-      font-weight: bold;
-      text-align: center;
-      letter-spacing: 0.4px;
-      border-radius: 0 0 20px 20px;
-      box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15);
+      padding: 15px;
     }
 
     .card {
-      border-radius: 18px;
+      border-radius: 16px;
       padding: 20px;
       border: none;
-      background: white;
-      box-shadow: 0px 8px 22px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
     }
 
-    .step-title {
-      font-size: 18px;
+    .section-title {
       font-weight: bold;
-      margin-bottom: 12px;
       color: #0D6EFD;
-    }
-
-    .btn-primary {
-      background: #0D6EFD;
-      padding: 14px;
       font-size: 18px;
-      border-radius: 14px;
-      margin-top: 10px;
+      margin-bottom: 14px;
     }
 
     .result-box {
-      background: #1e1e1e;
-      color: #00ffd5;
-      padding: 18px;
+      white-space: pre-line;
+      padding: 20px;
       border-radius: 14px;
-      min-height: 220px;
-      margin-top: 20px;
-      font-size: 15px;
-      white-space: pre-wrap;
+      margin-top: 12px;
+      font-size: 16px;
+      font-weight: 500;
     }
 
-    .stepper {
-      display: flex;
-      justify-content: space-between;
-      margin: 20px 0;
+    #ecgPreview {
+      width: 100%;
+      border-radius: 14px;
+      margin-top: 10px;
+      display: none;
     }
 
-    .stepper div {
-      width: 30%;
-      height: 4px;
-      background: #c9d6e3;
-      border-radius: 10px;
-    }
-
-    .stepper .active {
-      background: #0D6EFD;
+    .risk-box, .advice-box {
+      padding: 16px;
+      border-radius: 12px;
+      margin-top: 12px;
+      font-size: 16px;
     }
   </style>
 </head>
 
+
 <body>
+  <h3 class="text-center mb-3"><b>AI Thiếu Máu Cơ Tim – ESC 2023</b></h3>
 
-  <!-- HEADER -->
-  <div class="app-header">
-    <i class="bi bi-heart-pulse-fill"></i> AI Thiếu Máu Cơ Tim – ESC 2023
-  </div>
+  <form id="aiForm">
 
-  <div class="container mt-4 mb-5" style="max-width: 680px;">
+    <!-- THÔNG TIN CƠ BẢN -->
+    <div class="card mb-4">
+      <div class="section-title">1) Thông tin & Sinh hiệu</div>
 
-    <!-- STEPPER -->
-    <div class="stepper">
-      <div class="active"></div>
-      <div></div>
-      <div></div>
+      <label>Tuổi</label>
+      <input type="number" class="form-control mb-2" name="age" required>
+
+      <label>Giới tính</label>
+      <select class="form-control mb-2" name="sex">
+        <option value="nam">Nam</option>
+        <option value="nu">Nữ</option>
+      </select>
+
+      <label>Huyết áp (SBP / DBP)</label>
+      <div class="input-group mb-2">
+        <input type="number" class="form-control" name="sbp" placeholder="SBP">
+        <span class="input-group-text">/</span>
+        <input type="number" class="form-control" name="dbp" placeholder="DBP">
+      </div>
+
+      <label>Mạch (lần/phút)</label>
+      <input type="number" class="form-control mb-2" name="hr">
+
+      <label>SpO₂ (%)</label>
+      <input type="number" class="form-control mb-2" name="spo2">
     </div>
 
-    <form id="ecgForm">
 
-      <!-- STEP 1 -->
-      <div class="card mb-4">
-        <div class="step-title"><i class="bi bi-person-lines-fill"></i> Bước 1 – Thông tin & Sinh hiệu</div>
+    <!-- TRIỆU CHỨNG -->
+    <div class="card mb-4">
+      <div class="section-title">2) Triệu chứng lâm sàng (tick chọn)</div>
 
-        <label class="form-label">Tuổi</label>
-        <input type="number" name="age" class="form-control mb-3" required>
-
-        <label class="form-label">Giới tính</label>
-        <select class="form-control mb-3" name="sex">
-          <option value="nam">Nam</option>
-          <option value="nu">Nữ</option>
-        </select>
-
-        <div class="row">
-          <div class="col">
-            <label>Huyết áp tâm thu</label>
-            <input type="number" name="sbp" class="form-control mb-3" required>
-          </div>
-          <div class="col">
-            <label>Huyết áp tâm trương</label>
-            <input type="number" name="dbp" class="form-control mb-3" required>
-          </div>
-        </div>
-
-        <label>Mạch (lần/phút)</label>
-        <input type="number" name="hr" class="form-control mb-3" required>
-
-        <label>SpO₂ (%)</label>
-        <input type="number" name="spo2" class="form-control mb-3" required>
+      <div>
+        <input type="checkbox" name="sx" value="sau_xuong_uc"> Đau ngực bóp nghẹt sau xương ức<br>
+        <input type="checkbox" name="sx" value="lan_ham_vai"> Lan lên hàm/vai trái<br>
+        <input type="checkbox" name="sx" value="tang_khi_gang_suc"> Đau tăng khi gắng sức<br>
+        <input type="checkbox" name="sx" value="giam_khi_nghi"> Giảm khi nghỉ/ngậm nitrate<br>
+        <input type="checkbox" name="sx" value="kho_tho"> Khó thở kèm đau ngực<br>
+        <input type="checkbox" name="sx" value="khong_dien_hinh"> Triệu chứng không điển hình<br>
       </div>
+    </div>
 
-      <!-- STEP 2 -->
-      <div class="card mb-4">
-        <div class="step-title"><i class="bi bi-clipboard2-pulse"></i> Bước 2 – Triệu chứng lâm sàng</div>
 
-        <label>Triệu chứng chính</label>
-        <select class="form-control mb-3" name="symptom_main">
-          <option value="dau_nguc_dien_hinh">Đau ngực điển hình</option>
-          <option value="dau_nguc_khong_dien_hinh">Đau ngực không điển hình</option>
-          <option value="kho_chiu_vung_nguc">Khó chịu vùng ngực</option>
-          <option value="kho_tho">Khó thở</option>
-          <option value="khac">Khác</option>
-        </select>
+    <!-- YẾU TỐ NGUY CƠ -->
+    <div class="card mb-4">
+      <div class="section-title">3) Yếu tố nguy cơ</div>
 
-        <label>Thời gian đau (phút)</label>
-        <input type="number" name="duration" class="form-control mb-3">
-
-        <label>Lan lên hàm/vai trái?</label>
-        <select class="form-control mb-3" name="radiation">
-          <option value="co">Có</option>
-          <option value="khong">Không</option>
-        </select>
-
-        <label>Giảm khi nghỉ/ngậm nitrate?</label>
-        <select class="form-control mb-3" name="gt_nitrate">
-          <option value="co">Có</option>
-          <option value="khong">Không</option>
-        </select>
-
-        <label>Yếu tố nguy cơ</label>
-        <select class="form-control mb-3" name="risk" multiple>
-          <option value="tang_huyet_ap">Tăng huyết áp</option>
-          <option value="dai_thao_duong">Đái tháo đường</option>
-          <option value="hut_thuoc">Hút thuốc</option>
-          <option value="roi_loan_lipid">Rối loạn lipid</option>
-          <option value="bmv_cu">Bệnh mạch vành cũ</option>
-        </select>
-        <small class="text-muted">Giữ Ctrl để chọn nhiều.</small>
+      <div>
+        <input type="checkbox" name="risk" value="tha"> Tăng huyết áp<br>
+        <input type="checkbox" name="risk" value="dtd"> Đái tháo đường<br>
+        <input type="checkbox" name="risk" value="rlld"> Rối loạn lipid<br>
+        <input type="checkbox" name="risk" value="hut_thuoc"> Hút thuốc<br>
+        <input type="checkbox" name="risk" value="bmv"> Bệnh mạch vành<br>
+        <input type="checkbox" name="risk" value="beo_phi"> Béo phì<br>
       </div>
+    </div>
 
-      <!-- STEP 3 -->
-      <div class="card mb-4">
-        <div class="step-title"><i class="bi bi-file-earmark-medical"></i> Bước 3 – Tải ảnh ECG</div>
-        <input type="file" name="ecg_file" accept="image/*" class="form-control mb-2" required>
-      </div>
 
-      <button class="btn btn-primary w-100">
-        <i class="bi bi-cpu"></i> Gửi tới AI phân tích (ESC 2023)
-      </button>
+    <!-- ECG -->
+    <div class="card mb-4">
+      <div class="section-title">4) ECG</div>
 
-    </form>
+      <input type="file" accept="image/*" class="form-control" name="ecg_file" required>
 
-    <!-- Result -->
-    <div id="result" class="result-box"></div>
+      <img id="ecgPreview">
+      <div id="ecgAI" class="mt-3"></div>
+    </div>
 
-  </div>
+
+    <!-- BUTTON -->
+    <button class="btn btn-primary w-100" style="font-size:18px">Gửi tới AI phân tích</button>
+
+  </form>
+
+
+  <!-- KẾT LUẬN -->
+  <div id="riskBox" class="risk-box"></div>
+  <div id="adviceBox" class="advice-box"></div>
 
   <script>
     const API_URL = "https://ai-ecg-1.onrender.com/api/analyze";
 
-    document.getElementById("ecgForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
+    // PREVIEW ECG
+    document.querySelector("input[name='ecg_file']").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      const img = document.getElementById("ecgPreview");
+      img.src = URL.createObjectURL(file);
+      img.style.display = "block";
+    });
 
-      const box = document.getElementById("result");
-      box.textContent = "⏳ Đang phân tích ECG & triệu chứng – vui lòng chờ...";
+    function calcHEAR() {
+      const age = parseInt(document.querySelector("input[name='age']").value);
+      const sx = [...document.querySelectorAll("input[name='sx']:checked")].map(i => i.value);
+      const risk = [...document.querySelectorAll("input[name='risk']:checked")].length;
+
+      // H
+      let H = 0;
+      if (sx.includes("sau_xuong_uc") || sx.includes("lan_ham_vai") || sx.includes("tang_khi_gang_suc")) H = 2;
+      else if (sx.includes("kho_tho")) H = 1;
+      else H = 0;
+
+      // E (user không nhập, để 0 cho HEAR)
+      let E = 0;
+
+      // A
+      let A = 0;
+      if (age >= 65) A = 2;
+      else if (age >= 45) A = 1;
+
+      // R
+      let R = 0;
+      if (risk >= 3) R = 2;
+      else if (risk >= 1) R = 1;
+
+      const total = H + E + A + R;
+      let level = "low";
+      if (total >= 4) level = "high";
+      else if (total >= 2) level = "moderate";
+
+      return { total, level };
+    }
+
+    document.getElementById("aiForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
 
       const formData = new FormData(e.target);
 
-      try {
-        const res = await fetch(API_URL, {
-          method: "POST",
-          body: formData
-        });
+      // HEAR SCORE
+      const hear = calcHEAR();
+      formData.append("hear_score", hear.total);
+      formData.append("hear_level", hear.level);
 
-        const data = await res.json();
+      document.getElementById("riskBox").textContent = "⏳ Đang phân tích...";
+      document.getElementById("adviceBox").textContent = "";
 
-        box.textContent =
-          "⚠️ Mức nguy cơ: " + data.muc_nguy_co + "\n\n" +
-          "🩺 Chẩn đoán gợi ý:\n" + data.chan_doan_goi_y + "\n\n" +
-          "📌 Khuyến cáo:\n- " + data.khuyen_cao.join("\n- ") + "\n\n" +
-          "ℹ️ Giải thích:\n" + data.giai_thich;
+      const res = await fetch(API_URL, { method: "POST", body: formData });
+      const data = await res.json();
 
-      } catch (err) {
-        box.textContent = "❌ Lỗi khi kết nối backend. Vui lòng kiểm tra lại.";
+      const risk = data.muc_nguy_co;
+      const riskBox = document.getElementById("riskBox");
+      const adviceBox = document.getElementById("adviceBox");
+
+      // MÀU THEO NGUY CƠ
+      if (risk === "cao") {
+        riskBox.style.background = "#f8d7da";
+        riskBox.style.borderLeft = "5px solid #d9534f";
+        adviceBox.style.background = "#f8d7da";
+        adviceBox.style.borderLeft = "5px solid #d9534f";
+      } else if (risk === "trung_binh") {
+        riskBox.style.background = "#fff3cd";
+        riskBox.style.borderLeft = "5px solid #f0ad4e";
+        adviceBox.style.background = "#fff3cd";
+        adviceBox.style.borderLeft = "5px solid #f0ad4e";
+      } else {
+        riskBox.style.background = "#d4edda";
+        riskBox.style.borderLeft = "5px solid #5cb85c";
+        adviceBox.style.background = "#d4edda";
+        adviceBox.style.borderLeft = "5px solid #5cb85c";
       }
+
+      // HIỂN THỊ KẾT QUẢ
+      riskBox.textContent = `Mức nguy cơ: ${data.muc_nguy_co.toUpperCase()}\nChẩn đoán gợi ý: ${data.chan_doan_goi_y}`;
+      adviceBox.textContent = `Khuyến cáo:\n- ${data.khuyen_cao[0]}\n- ${data.khuyen_cao[1]}`;
+
+      document.getElementById("ecgAI").innerHTML = `
+        <b>📈 AI đọc ECG:</b><br>
+        ST: ${data.ecg?.st_elevation?.co_khong || ""}<br>
+        T: ${data.ecg?.t_wave || ""}<br>
+        Q: ${data.ecg?.q_wave || ""}<br>
+        Nhận xét: ${data.ecg?.ket_luan_ecg || ""}
+      `;
     });
   </script>
 
